@@ -1,0 +1,38 @@
+name: AGGR Native R2 research
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  chromium:
+    if: github.ref == 'refs/heads/research/aggr-native-r2'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify exact R2 source archive
+        run: |
+          echo 'f1a0b8bd6313765eea536417f84f63bdfa3a1c0d2c344d3a1e600a7088cd86e0  research/CINOBOT_QUANT_AGGR_NATIVE_R2_SOURCE.zip' | sha256sum -c -
+          unzip -q research/CINOBOT_QUANT_AGGR_NATIVE_R2_SOURCE.zip -d /tmp/aggr-r2
+          cd /tmp/aggr-r2/workspace
+          node test.cjs
+      - name: Install Chromium test dependency
+        run: |
+          npm install --no-save --no-audit --no-fund playwright@1.51.1
+          npx playwright install chromium
+      - name: Run local browser and public API probes
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory /tmp/aggr-r2/app/src/main/assets > /tmp/aggr-http.log 2>&1 &
+          node research/aggr-runtime.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aggr-runtime-report
+          path: |
+            aggr-runtime.json
+            aggr-runtime.png
+          retention-days: 3
+          if-no-files-found: warn
