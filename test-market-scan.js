@@ -1,0 +1,12 @@
+const assert=require('node:assert/strict');const {catalog,scan}=require('./app/src/main/assets/market-scan.js');
+const names=catalog([{name:'AKE_USDT'},{name:'BTC_USDT'},{name:'AKE_USDT'},{name:'BAD_USDT',in_delisting:true},{name:'ETH_USD'}]);
+assert.deepEqual(names,['AKE_USDT','BTC_USDT']);
+const a={receivedAt:1000,rows:[{contract:'AKE_USDT',last:'1'},{contract:'BTC_USDT',last:'100'}]};
+const b={receivedAt:16000,rows:[{contract:'AKE_USDT',last:'1.2'},{contract:'BTC_USDT',last:'90'},{contract:'OTHER_USDT',last:'2'}]};
+const allowed=new Set(names),r=scan(a,b,allowed);
+assert.equal(r.length,2);assert.equal(r[0].symbol,'AKE_USDT');assert.ok(Math.abs(r[0].change-20)<1e-9);assert.ok(Math.abs(r[1].change+10)<1e-9);assert.equal(r[0].seconds,15);
+assert.deepEqual(scan(a,{...b,receivedAt:2000},allowed),[]);
+assert.deepEqual(scan(a,{...b,receivedAt:100000},allowed),[]);
+assert.deepEqual(scan(a,b,new Set()),[]);
+assert.deepEqual(scan(a,{...b,rows:[{contract:'AKE_USDT',last:'0'}]},allowed),[]);
+console.log('10 market scan assertions passed');
