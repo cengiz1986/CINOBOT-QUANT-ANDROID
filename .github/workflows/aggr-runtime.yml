@@ -35,7 +35,15 @@ jobs:
           s=p.read_text()
           old='locale:Rs?navigator.language:""'
           assert s.count(old)==1
-          p.write_text(s.replace(old,'locale:Rs?navigator.language:"en-US"'))
+          s=s.replace(old,'locale:Rs?navigator.language:"en-US"')
+          for old,new in [('toLocaleString(i,{month:', 'toLocaleString(i||"en-US",{month:'),('toLocaleString(s,e)', 'toLocaleString(s||"en-US",e)')]:
+              assert old in s, old
+              s=s.replace(old,new)
+          p.write_text(s)
+          PY
+          node --check /tmp/aggr-r2/app/src/main/assets/aggr/options.5c4cb14.js
+          python3 - <<'PY'
+          print("Chart locale fallback syntax checked")
           PY
       - name: Install Chromium test dependency
         run: |
