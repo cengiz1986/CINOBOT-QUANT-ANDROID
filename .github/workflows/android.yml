@@ -15,6 +15,7 @@ jobs:
       - run: node test.js
       - run: node test-local.js
       - run: node test-order.js
+      - run: node test-aggr-native.js
       - uses: android-actions/setup-android@v3
         with:
           packages: 'platform-tools'
