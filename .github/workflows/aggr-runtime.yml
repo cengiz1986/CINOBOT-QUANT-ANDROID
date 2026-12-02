@@ -7,6 +7,7 @@ on:
     paths:
       - research/CINOBOT_QUANT_AGGR_NATIVE_R2_SOURCE.zip
       - .github/workflows/aggr-runtime.yml
+      - research/aggr-runtime.cjs
 permissions:
   contents: read
 jobs:
@@ -52,7 +53,12 @@ jobs:
       - name: Run local browser and public API probes
         run: |
           python3 -m http.server 8765 --bind 127.0.0.1 --directory /tmp/aggr-r2/app/src/main/assets > /tmp/aggr-http.log 2>&1 &
+          node --check research/aggr-runtime.cjs
           node research/aggr-runtime.cjs
+      - name: Print diagnostic report
+        if: always()
+        run: |
+          if test -f aggr-runtime.json; then cat aggr-runtime.json; fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
