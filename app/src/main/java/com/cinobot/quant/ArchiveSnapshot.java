@@ -7,6 +7,7 @@ public final class ArchiveSnapshot {
  public static String read(Context c,String symbol){
   JSONObject out=new JSONObject();
   if(symbol==null||!symbol.matches("[A-Z0-9]+_USDT"))return "{\"error\":\"symbol\"}";
+  if(!c.getDatabasePath("native-market.db").exists())return "{\"error\":\"Arşiv hazırlanıyor; Bağlan düğmesine basın\"}";
   try(SQLiteDatabase db=SQLiteDatabase.openDatabase(c.getDatabasePath("native-market.db").getPath(),null,SQLiteDatabase.OPEN_READONLY)){
    JSONArray markets=new JSONArray();
    for(int m=0;m<2;m++){
@@ -19,6 +20,6 @@ public final class ArchiveSnapshot {
     market.put("bars",bars).put("cvd",cvd).put("count",count);markets.put(market);
    }
    out.put("markets",markets).put("complete",false);
-  }catch(Exception e){return "{\"error\":\"archive unavailable\"}";}return out.toString();
+  }catch(Exception e){return new JSONObject(java.util.Collections.singletonMap("error","SQLite: "+e.getClass().getSimpleName()+": "+e.getMessage())).toString();}return out.toString();
  }
 }
