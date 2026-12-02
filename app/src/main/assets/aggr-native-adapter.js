@@ -12,6 +12,13 @@ function candles(snapshot,market=1){
  return [...unique.values()].sort((a,b)=>a.time-b.time);
 }
 function render(series,snapshot,market=1){if(!snapshot||snapshot.error)return false;series.setData(candles(snapshot,market));return true;}
-const api={candles,render};
+// Official closed REST candles take precedence over partial local trade bars.
+function mergeHistory(history,snapshot,market=1){
+ const live=candles(snapshot,market), historical=candles({markets:[{bars:history}]},0);
+ const map=new Map(live.map(b=>[b.time,b]));
+ for(const b of historical)map.set(b.time,b);
+ return [...map.values()].sort((a,b)=>a.time-b.time);
+}
+const api={candles,render,mergeHistory};
 if(typeof module!=='undefined')module.exports=api;else root.NativeAggrAdapter=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
