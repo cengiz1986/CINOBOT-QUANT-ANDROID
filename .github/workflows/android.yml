@@ -17,6 +17,7 @@ jobs:
       - run: node test-order.js
       - run: node test-aggr-native.js
       - run: node test-flow-audit.js
+      - run: node test-market-scan.js
       - uses: actions/setup-node@v4
         with:
           node-version: '18.20.8'
