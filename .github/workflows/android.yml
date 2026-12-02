@@ -16,6 +16,17 @@ jobs:
       - run: node test-local.js
       - run: node test-order.js
       - run: node test-aggr-native.js
+      - name: Build pinned AGGR chart dependency
+        run: |
+          git clone https://github.com/Tucsky/lightweight-charts.git /tmp/aggr-chart
+          cd /tmp/aggr-chart
+          git checkout 3ac7ebd731452fb0d9967905e10128b20409b7d7
+          npm ci
+          npm run build
+          FILE=$(find . -not -path './node_modules/*' -name 'lightweight-charts.standalone.production.js' -print -quit)
+          test -n "$FILE"
+          cp "$FILE" "$GITHUB_WORKSPACE/app/src/main/assets/aggr-chart.js"
+          cp LICENSE "$GITHUB_WORKSPACE/app/src/main/assets/aggr-chart-LICENSE"
       - uses: android-actions/setup-android@v3
         with:
           packages: 'platform-tools'
