@@ -15,6 +15,7 @@ jobs:
       - run: node test.js
       - run: node test-local.js
       - run: node test-order.js
+      - uses: android-actions/setup-android@v3
       - run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
       - run: gradle assembleDebug
       - uses: actions/upload-artifact@v4
