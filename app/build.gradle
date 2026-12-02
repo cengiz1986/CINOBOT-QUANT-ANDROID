@@ -1,0 +1,5 @@
+plugins { id 'com.android.application' }
+android { namespace 'com.cinobot.quant'; compileSdk 35
+ defaultConfig { applicationId 'com.cinobot.quant'; minSdk 24; targetSdk 35; versionCode 3; versionName '1.2-alpha' } }
+
+dependencies { implementation 'com.squareup.okhttp3:okhttp:4.12.0' }

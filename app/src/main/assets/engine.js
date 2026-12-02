@@ -1,0 +1,6 @@
+class Engine {
+ constructor(){this.bars=[];this.cvd=0;this.whales=[];this.seen=new Set();this.last=0;this.count=0;}
+ trade(t){if(!Number.isFinite(t.time)||!Number.isFinite(t.price)||!Number.isFinite(t.usd)||t.price<=0||t.usd<=0||!['buy','sell'].includes(t.side)||this.seen.has(t.id))return false;this.seen.add(t.id);if(this.seen.size>20000)this.seen.delete(this.seen.values().next().value);this.last=Math.max(this.last,t.time);this.count++;this.cvd+=(t.side==='buy'?1:-1)*t.usd;let k=Math.floor(t.time/60000)*60000,b=this.bars.find(x=>x.time===k);if(!b){b={time:k,o:t.price,h:t.price,l:t.price,c:t.price,first:t.time,last:t.time};this.bars.push(b);this.bars.sort((a,b)=>a.time-b.time);if(this.bars.length>30600)this.bars.shift();}b.h=Math.max(b.h,t.price);b.l=Math.min(b.l,t.price);if(t.time<(b.first??Infinity)){b.o=t.price;b.first=t.time;}if(t.time>=(b.last??-Infinity)){b.c=t.price;b.last=t.time;}if(t.usd>=10000){this.whales.unshift(t);this.whales.length=Math.min(20,this.whales.length);}return true;}
+ markov(){let b=this.bars.slice(0,-1),s=b.map(x=>x.c/x.o-1).map(x=>x>.001?2:x<-.001?0:1),m=Array.from({length:3},()=>[0,0,0]);for(let i=1;i<s.length;i++)if(b[i].time-b[i-1].time===60000)m[s[i-1]][s[i]]++;let row=m[s.at(-1)]||[0,0,0],n=row.reduce((a,b)=>a+b,0);return {n,p:n>=20?row.map(x=>x/n):null};}
+}
+if(typeof module!=='undefined')module.exports=Engine;

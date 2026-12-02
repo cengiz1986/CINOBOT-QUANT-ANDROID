@@ -1,0 +1,24 @@
+package com.cinobot.quant;
+import android.content.Context;
+import android.database.Cursor;
+import android.database.sqlite.SQLiteDatabase;
+import org.json.*;
+public final class ArchiveSnapshot {
+ public static String read(Context c,String symbol){
+  JSONObject out=new JSONObject();
+  if(symbol==null||!symbol.matches("[A-Z0-9]+_USDT"))return "{\"error\":\"symbol\"}";
+  try(SQLiteDatabase db=SQLiteDatabase.openDatabase(c.getDatabasePath("native-market.db").getPath(),null,SQLiteDatabase.OPEN_READONLY)){
+   JSONArray markets=new JSONArray();
+   for(int m=0;m<2;m++){
+    JSONObject market=new JSONObject(); JSONArray bars=new JSONArray(); double cvd=0; long count=0,k=-1; JSONObject b=null;
+    try(Cursor r=db.rawQuery("SELECT time,price,qty,side FROM trades WHERE symbol=? AND market=? ORDER BY time,length(id),id",new String[]{symbol,""+m})){
+     while(r.moveToNext()){long t=r.getLong(0),minute=t/60000*60000;double p=r.getDouble(1),q=r.getDouble(2);cvd+=q*r.getInt(3);count++;
+      if(minute!=k){b=new JSONObject().put("time",minute).put("o",p).put("h",p).put("l",p).put("c",p);bars.put(b);k=minute;}else{b.put("h",Math.max(b.getDouble("h"),p)).put("l",Math.min(b.getDouble("l"),p)).put("c",p);}
+     }
+    }
+    market.put("bars",bars).put("cvd",cvd).put("count",count);markets.put(market);
+   }
+   out.put("markets",markets).put("complete",false);
+  }catch(Exception e){return "{\"error\":\"archive unavailable\"}";}return out.toString();
+ }
+}

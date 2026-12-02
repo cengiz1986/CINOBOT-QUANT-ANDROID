@@ -1,1 +1,4 @@
-# CINOBOT-QUANT-ANDROID
+# CINOBOT QUANT V1.1 alpha
+Independent read-only Android WebView project. No credentials or order endpoints. Gate spot/futures, Binance spot and Bybit spot public trade adapters; Bybit reported liquidation stream; Gate futures recent closed candles (up to 1000); projected 3D-style CVD radar. No original AGGR integration yet. No historical CVD, reconnect or full history pagination yet. Network/DNS unavailable in development environment; live feeds and Android WebView/CORS unverified. Local Node tests use synthetic fixtures only. Build with JDK 17, Android SDK 35 and Gradle 8.9: gradle assembleDebug. Manual GitHub Actions workflow provided for a separate repository; not deployed. No APK built.
+
+V1.2: 30600 minute history target, 34 windows, missing count, reconnect backoff, perspective radar. Tests use synthetic fixtures, not live data. Original AGGR and APK not verified.
