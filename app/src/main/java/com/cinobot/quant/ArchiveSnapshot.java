@@ -19,7 +19,7 @@ public final class ArchiveSnapshot {
     }
     market.put("bars",bars).put("cvd",cvd).put("count",count);markets.put(market);
    }
-   out.put("markets",markets).put("complete",false);
+   out.put("markets",markets).put("complete",false).put("service",ArchiveService.status).put("spotStatus",ArchiveService.marketStatus.get(0)).put("futuresStatus",ArchiveService.marketStatus.get(1));
   }catch(Exception e){return new JSONObject(java.util.Collections.singletonMap("error","SQLite: "+e.getClass().getSimpleName()+": "+e.getMessage())).toString();}return out.toString();
  }
 }
