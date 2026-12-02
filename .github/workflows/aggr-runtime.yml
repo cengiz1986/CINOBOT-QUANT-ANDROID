@@ -6,12 +6,13 @@ on:
       - research/aggr-native-r2
     paths:
       - research/CINOBOT_QUANT_AGGR_NATIVE_R2_SOURCE.zip
+      - .github/workflows/aggr-runtime.yml
 permissions:
   contents: read
 jobs:
   chromium:
     if: github.ref == 'refs/heads/research/aggr-native-r2'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
