@@ -1,0 +1,13 @@
+const assert=require('node:assert/strict');const {audit}=require('./app/src/main/assets/flow-audit.js');
+const m={unit:'base_coin',count:3,cvd:2,bars:[{time:60000,delta:5,cvd:5,trades:2},{time:180000,delta:-3,cvd:2,trades:1}]};
+assert.equal(audit(m,0,240000).valid,true);
+assert.equal(audit(m,0,240000).gaps,1);
+assert.equal(audit(m,0,240000).complete,false);
+assert.equal(audit(m,1,240000).valid,false);
+assert.equal(audit({...m,cvd:9},0,240000).valid,false);
+assert.equal(audit({...m,count:4},0,240000).valid,false);
+assert.equal(audit({...m,bars:[...m.bars].reverse()},0,240000).valid,false);
+assert.equal(audit(m,0,120000).valid,false);
+assert.equal(audit({...m,bars:[{...m.bars[0],cvd:4},m.bars[1]]},0,240000).valid,false);
+assert.equal(audit({...m,bars:[{...m.bars[0],time:60001},m.bars[1]]},0,240000).valid,false);
+console.log('10 flow audit assertions passed');
