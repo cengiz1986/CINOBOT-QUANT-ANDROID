@@ -40,6 +40,10 @@ jobs:
           for old,new in [('toLocaleString(i,{month:', 'toLocaleString(i||"en-US",{month:'),('toLocaleString(s,e)', 'toLocaleString(s||"en-US",e)')]:
               assert old in s, old
               s=s.replace(old,new)
+          # Normalize invalid nonempty locale strings as well as empty ones.
+          anchor='toLocaleString(s||"en-US",e)'
+          assert s.count(anchor)==1
+          s=s.replace(anchor,'toLocaleString((()=>{try{return Intl.getCanonicalLocales(s||"en-US")[0]||"en-US"}catch(e){return "en-US"}})(),e)')
           p.write_text(s)
           PY
           node --check /tmp/aggr-r2/app/src/main/assets/aggr/options.5c4cb14.js
