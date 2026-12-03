@@ -24,13 +24,21 @@ const fs=require('node:fs');
  return {selected:label};
  });
  await check('coin_selection_ui',async()=>{
- const candidates=await page.locator('button:visible').evaluateAll(xs=>xs.map(x=>({text:x.innerText,title:x.title,aria:x.getAttribute('aria-label'),className:x.className})).filter(x=>/market|search|symbol|pair/i.test(JSON.stringify(x))));
- const search=page.locator('.markets-overlay button:visible').first();
- if(!await search.count())throw Error('No visible market overlay button; candidates: '+JSON.stringify(candidates));
+ const store=await page.evaluate(async()=>{const m=await import('/aggr/index.5c4cb14.js');return Object.entries(m.K.state.panes.panes).filter(([id,p])=>p.markets.includes('GATEIO:AKE_USDT')).map(([id])=>id);});
+ assert.ok(store.length);
+ const search=page.locator('.pane-header button:has(.icon-search):visible').first();
  await search.click({timeout:10000});
- const inputs=page.locator('input:visible');
- const fields=await inputs.evaluateAll(xs=>xs.map(x=>({placeholder:x.placeholder,type:x.type})));
- throw Error('Market dialog inspection: '+JSON.stringify({fields,candidates}));
+ const dialog=page.locator('.search-dialog:visible');
+ const input=dialog.locator('input.search-dialog__tags-item[type=text]');
+ await input.waitFor({state:'visible',timeout:10000});
+ await input.fill('BTC');
+ const row=dialog.locator('.search-dialog__results tr.-action').filter({hasText:/BTC/}).first();
+ await row.waitFor({state:'visible',timeout:15000});
+ const label=await row.innerText();
+ await row.click();
+ await dialog.getByRole('button',{name:/^connect/i}).click({timeout:10000});
+ await page.waitForFunction(async()=>{const m=await import('/aggr/index.5c4cb14.js');return Object.values(m.K.state.panes.panes).some(p=>p.markets.includes('GATEIO:BTC_USDT'));},{},{timeout:15000});
+ return {selected:label,confirmed:'GATEIO:BTC_USDT',scope:'at least one pane'};
  });
  // These require actual UI interaction and observed output; never mark them passed on configuration alone.
  for(const name of ['history_30600_rendered','audio_output','spot_futures_cvd','worker_execution'])results[name]={pass:false,error:'Runtime acceptance probe not implemented yet'};
