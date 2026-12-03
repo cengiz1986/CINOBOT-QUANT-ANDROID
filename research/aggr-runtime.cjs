@@ -23,6 +23,7 @@ const fs=require('node:fs');
  await page.waitForFunction(label=>Array.from(document.querySelectorAll('button.pane-chart__timeframe.pane-header__highlight')).some(b=>b.innerText===label),label,{timeout:10000});
  return {selected:label};
  });
+ const originalMarkets=await page.evaluate(async()=>{const {K}=await import('/aggr/index.5c4cb14.js');return Object.fromEntries(Object.entries(K.state.panes.panes).map(([id,p])=>[id,p.markets.slice()]));});
  await check('coin_selection_ui',async()=>{
  const store=await page.evaluate(async()=>{const m=await import('/aggr/index.5c4cb14.js');return Object.entries(m.K.state.panes.panes).filter(([id,p])=>p.markets.includes('GATEIO:AKE_USDT')).map(([id])=>id);});
  assert.ok(store.length);
@@ -39,6 +40,15 @@ const fs=require('node:fs');
  await dialog.getByRole('button',{name:/^connect/i}).click({timeout:10000});
  await page.waitForFunction(async()=>{const m=await import('/aggr/index.5c4cb14.js');return Object.values(m.K.state.panes.panes).some(p=>p.markets.includes('GATEIO:BTC_USDT'));},{},{timeout:15000});
  return {selected:label,confirmed:'GATEIO:BTC_USDT',scope:'at least one pane'};
+ });
+ await check('all_panels_market_roles',async()=>{
+ const expected=Object.fromEntries(Object.entries(originalMarkets).map(([id,markets])=>[id,markets.map(m=>m==='GATEIO:AKE_USDT'?'GATEIO:BTC_USDT':m==='GATEIO:AKE_USDT-SPOT'?'GATEIO:BTC_USDT-SPOT':m)]));
+ assert.equal(Object.keys(expected).length,8);
+ assert.ok(Object.values(expected).flat().includes('GATEIO:BTC_USDT-SPOT'));
+ assert.ok(Object.values(expected).flat().includes('GATEIO:BTC_USDT'));
+ await page.evaluate(async expected=>{const {K}=await import('/aggr/index.5c4cb14.js');for(const [id,markets] of Object.entries(expected))if(markets.length)await K.dispatch('panes/setMarketsForPane',{id,markets});},expected);
+ await page.waitForFunction(async expected=>{const {K}=await import('/aggr/index.5c4cb14.js');return Object.entries(expected).every(([id,markets])=>JSON.stringify(K.state.panes.panes[id].markets.slice().sort())===JSON.stringify(markets.slice().sort()));},expected,{timeout:15000});
+ return expected;
  });
  // These require actual UI interaction and observed output; never mark them passed on configuration alone.
  for(const name of ['history_30600_rendered','audio_output','spot_futures_cvd','worker_execution'])results[name]={pass:false,error:'Runtime acceptance probe not implemented yet'};
