@@ -16,9 +16,7 @@ const fs=require('node:fs');
  await check('gate_catalog',async()=>{const r=await page.request.get('https://api.gateio.ws/api/v4/futures/usdt/contracts',{timeout:15000});assert.ok(r.ok());const rows=await r.json();assert.ok(rows.some(x=>x.name==='AKE_USDT'&&!x.in_delisting));return rows.length;});
  await check('gate_history',async()=>{const end=Math.floor(Date.now()/60000)*60;const r=await page.request.get('https://api.gateio.ws/api/v4/futures/usdt/candlesticks?contract=AKE_USDT&interval=1m&from='+(end-60*60)+'&to='+(end-1),{timeout:15000});assert.ok(r.ok());const rows=await r.json();assert.ok(rows.length>0);assert.ok(rows.every(x=>Number(x.t)<end&&['o','h','l','c'].every(k=>Number(x[k])>0)));return {count:rows.length,target:60};});
  await check('timeframe_ui',async()=>{
- const buttons=page.locator('button.pane-chart__timeframe');
- const current=buttons.locator('xpath=.[contains(@class,"pane-header__highlight")]');
- const target=buttons.locator('xpath=.[not(contains(@class,"pane-header__highlight"))]').first();
+ const target=page.locator('button.pane-chart__timeframe:not(.pane-header__highlight):visible').first();
  await target.waitFor({state:'visible',timeout:10000});
  const label=await target.innerText();
  await target.click();
@@ -26,11 +24,13 @@ const fs=require('node:fs');
  return {selected:label};
  });
  await check('coin_selection_ui',async()=>{
- const search=page.locator('.markets-overlay button').first();
+ const candidates=await page.locator('button:visible').evaluateAll(xs=>xs.map(x=>({text:x.innerText,title:x.title,aria:x.getAttribute('aria-label'),className:x.className})).filter(x=>/market|search|symbol|pair/i.test(JSON.stringify(x))));
+ const search=page.locator('.markets-overlay button:visible').first();
+ if(!await search.count())throw Error('No visible market overlay button; candidates: '+JSON.stringify(candidates));
  await search.click({timeout:10000});
  const inputs=page.locator('input:visible');
  const fields=await inputs.evaluateAll(xs=>xs.map(x=>({placeholder:x.placeholder,type:x.type})));
- throw Error('Market dialog inspection: '+JSON.stringify(fields));
+ throw Error('Market dialog inspection: '+JSON.stringify({fields,candidates}));
  });
  // These require actual UI interaction and observed output; never mark them passed on configuration alone.
  for(const name of ['history_30600_rendered','audio_output','spot_futures_cvd','worker_execution'])results[name]={pass:false,error:'Runtime acceptance probe not implemented yet'};
