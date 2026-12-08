@@ -1,0 +1,122 @@
+{
+  "source_commit": "57a7767e1e87b4a3b023264e99704bc42899eeed",
+  "run_id": 48156908773,
+  "job_id": 147798659685,
+  "conclusion": "success",
+  "previous_browser_failure": {
+    "run_id": 48156742650,
+    "reason": "series.data unavailable in pinned engine; corrected to dataByIndex"
+  },
+  "buckets": {
+    "markets": {
+      "spot": {
+        "trades": 283,
+        "empty_seconds": 182,
+        "cvd_usdt": "-130041.006701"
+      },
+      "futures": {
+        "trades": 5364,
+        "empty_seconds": 27,
+        "cvd_usdt": "601209.22935"
+      }
+    },
+    "intervals": {
+      "1": {
+        "spot": 300,
+        "futures": 300
+      },
+      "5": {
+        "spot": 60,
+        "futures": 60
+      },
+      "15": {
+        "spot": 20,
+        "futures": 20
+      },
+      "30": {
+        "spot": 10,
+        "futures": 10
+      },
+      "60": {
+        "spot": 5,
+        "futures": 5
+      }
+    },
+    "coarse_bucket_checks": 190,
+    "archive_sha256": "2ad9e107759675b161efb1e220e90f0b87b13db5911ec73a6186379cdf3542b3"
+  },
+  "browser": {
+    "version": "4.1.0-dev+202402281004",
+    "checks": [
+      {
+        "step": 1,
+        "market": "spot",
+        "points": 301
+      },
+      {
+        "step": 1,
+        "market": "futures",
+        "points": 301
+      },
+      {
+        "step": 5,
+        "market": "spot",
+        "points": 61
+      },
+      {
+        "step": 5,
+        "market": "futures",
+        "points": 61
+      },
+      {
+        "step": 15,
+        "market": "spot",
+        "points": 21
+      },
+      {
+        "step": 15,
+        "market": "futures",
+        "points": 21
+      },
+      {
+        "step": 30,
+        "market": "spot",
+        "points": 11
+      },
+      {
+        "step": 30,
+        "market": "futures",
+        "points": 11
+      },
+      {
+        "step": 60,
+        "market": "spot",
+        "points": 6
+      },
+      {
+        "step": 60,
+        "market": "futures",
+        "points": 6
+      }
+    ],
+    "canvas_count": 10,
+    "drawn": true,
+    "live_eligible": false
+  },
+  "hashes": {
+    "series_json": "efa7e4fed6306d943d8609e241c114b9c04cec57c1046063efd2a64501cbe4c6",
+    "preview_png": "d269f746d4d63418625a4a9c63abdc905f8ec5dbf5c4a5119f1db9719ad42959",
+    "engine_js": "3b43191c6704a8c76640c207e544de75eb13207e4a18de3ab14568882946fd9c"
+  },
+  "artifact": {
+    "id": 16214760612,
+    "url": "https://github.com/cengiz1986/CINOBOT-QUANT-ANDROID/actions/runs/48156908773/artifacts/16214760612",
+    "retention_days": 7
+  },
+  "limitations": [
+    "Single 300-second ETH_USDT archive; not whole market",
+    "Pinned AGGR Lightweight Charts fork, not full GS Mutant application",
+    "Historical metadata exact snapshot missing; live disabled",
+    "No APK or original Java rebuild"
+  ]
+}
