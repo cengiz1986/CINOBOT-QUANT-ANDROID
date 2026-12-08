@@ -1,0 +1,45 @@
+{
+  "source_commit": "9b0fabcaca5b30583318cfb8941e395fd7cd92ca",
+  "original_aggr_controller_commit": "88eb5735b6afd1ba8d210a24a6944afc56c083b2",
+  "original_workspace_sha256": "214c58f5bde91b4c38a40f32c77a33137c3fcb7d17902170adc9acff2d31ce80",
+  "archive_sha256": "efa7e4fed6306d943d8609e241c114b9c04cec57c1046063efd2a64501cbe4c6",
+  "engine_sha256": "3b43191c6704a8c76640c207e544de75eb13207e4a18de3ab14568882946fd9c",
+  "local_browser": "Chromium 144.0.7559.96",
+  "checks_passed": 36,
+  "checks_failed": 0,
+  "layout_panels": 8,
+  "indicator_definitions": 31,
+  "rendered_charts": 3,
+  "intervals": [
+    1,
+    5,
+    15,
+    30,
+    60
+  ],
+  "real_wheel_zoom": true,
+  "real_drag_pan": true,
+  "chart_pixels": [
+    {
+      "blue": 4451,
+      "pink": 4569
+    },
+    {
+      "blue": 4215,
+      "pink": 0
+    },
+    {
+      "blue": 0,
+      "pink": 4081
+    }
+  ],
+  "live_eligible": false,
+  "github_actions_started": 0,
+  "limitations": [
+    "Tested isolated preview, not original full Vue runtime",
+    "Only same archive grid on all 3 charts is supported",
+    "Original private workspace not uploaded",
+    "31 definitions retained, not 31 computed indicators",
+    "No APK or live system changes"
+  ]
+}
