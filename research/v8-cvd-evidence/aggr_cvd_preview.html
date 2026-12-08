@@ -1,0 +1,18 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CINOBOT V8 AGGR CVD Research</title><style>body{background:#0d131c;color:#d7e6f6;font:15px system-ui;margin:0}main{padding:18px;max-width:1200px;margin:auto}button{background:#1a2738;color:#edf6ff;padding:10px 15px;border:1px solid #40546b;border-radius:6px;margin:3px}button.active{border-color:#2ce1a6;color:#2ce1a6}#chart{height:420px;width:100%}small{color:#a7b7c9}.legend{display:flex;gap:24px;flex-wrap:wrap}.spot{color:#2ce1a6}.futures{color:#ffb84d}</style><main><h2>CINOBOT V8 · ETH/USDT · AGGR CVD</h2><p>2 Aralık 2026 · 20:05–20:10 TSİ · Gerçek tarihsel işlem arşivi</p><div id="controls"></div><p class="legend"><b class="spot" id="spot"></b><b class="futures" id="futures"></b></p><div id="chart"></div><p><small>USDT · Sol eksen Spot, sağ eksen Futures · Kümülatif başlangıç 0 · İşlemsiz doğrulanmış aralıkta delta 0, CVD sabit. Araştırma modu; canlı kullanım kapalı.</small></p><pre id="result">PENDING</pre></main><script src="aggr-chart.js"></script><script src="cvd-evidence.js"></script><script src="aggr_cvd_adapter.js"></script><script>
+try{
+const evidence=globalThis.CVD_EVIDENCE;
+const chart=LightweightCharts.createChart(document.getElementById('chart'),{width:document.getElementById('chart').clientWidth,height:420,layout:{background:{color:'#111c2a'},textColor:'#afbed0'},leftPriceScale:{visible:true},rightPriceScale:{visible:true},grid:{vertLines:{color:'#263344'},horzLines:{color:'#263344'}},timeScale:{timeVisible:true,secondsVisible:true}});
+const a=V8AggrCvd.render(chart,evidence),steps=[1,5,15,30,60],result=document.getElementById('result'),controls=document.getElementById('controls');
+function display(step){const d=a.select(step);document.querySelectorAll('button').forEach(b=>b.classList.toggle('active',Number(b.dataset.step)===step));document.getElementById('spot').textContent='Spot '+d.spot.at(-1).value.toFixed(2);document.getElementById('futures').textContent='Futures '+d.futures.at(-1).value.toFixed(2);return d}
+for(const step of steps){const b=document.createElement('button');b.textContent=step+' sn';b.dataset.step=step;b.onclick=()=>display(step);controls.append(b)}
+const checks=[];
+for(const step of steps){const expected=display(step);for(const [name,series] of [['spot',a.spot],['futures',a.futures]]){const actual=series.data();if(actual.length!==expected[name].length||actual.some((p,i)=>p.time!==expected[name][i].time||p.value!==expected[name][i].value))throw Error('engine data mismatch '+step+' '+name);checks.push({step,market:name,points:actual.length})}}
+display(15);
+requestAnimationFrame(()=>requestAnimationFrame(()=>{
+const canvases=[...document.querySelectorAll('#chart canvas')];let drawn=false;
+for(const c of canvases){if(!c.width||!c.height)continue;const ctx=c.getContext('2d');if(!ctx)continue;const pix=ctx.getImageData(0,0,c.width,c.height).data;for(let i=0;i<pix.length;i+=4){if(pix[i+3]&&((pix[i]<90&&pix[i+1]>180&&pix[i+2]>100)||(pix[i]>200&&pix[i+1]>110&&pix[i+2]<120))){drawn=true;break}}}
+if(!drawn){result.textContent='FAIL no colored line pixels';return}
+result.textContent='AGGR_BROWSER_PASS '+JSON.stringify({version:LightweightCharts.version(),checks,canvas_count:canvases.length,drawn:true,live_eligible:false});
+}));
+}catch(e){document.getElementById('result').textContent='FAIL '+e.message}
+</script></html>
