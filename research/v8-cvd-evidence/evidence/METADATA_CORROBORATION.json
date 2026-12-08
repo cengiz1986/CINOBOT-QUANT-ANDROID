@@ -1,0 +1,14 @@
+{
+  "symbol": "ETH_USDT",
+  "target_utc": "2026-12-02T17:05:00Z",
+  "official_dated_guide": {
+    "url": "https://www.gate.com/learn/articles/what-is-futures-pn-l-and-how-to-calculate-it",
+    "last_updated": "2026-11-10 08:00:14",
+    "contract_multiplier": "0.01 ETH"
+  },
+  "api_fields_url": "https://www.gate.com/docs/developers/apiv4/en/futures/",
+  "archive_config_change_utc": "2026-09-01T03:40:58Z",
+  "candle_corroboration": true,
+  "as_of_snapshot": false,
+  "live_eligible": false
+}

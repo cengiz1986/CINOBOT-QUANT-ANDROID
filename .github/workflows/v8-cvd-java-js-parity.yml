@@ -1,0 +1,30 @@
+name: CINOBOT V8 isolated CVD Java JS parity (one push)
+on:
+  push:
+    branches:
+      - research/v8-cvd-evidence-20261208
+    paths:
+      - '.github/workflows/v8-cvd-java-js-parity.yml'
+permissions:
+  contents: read
+jobs:
+  parity:
+    if: github.repository == 'cengiz1986/CINOBOT-QUANT-ANDROID' && github.event.repository.private == false && github.event.before == '1db0c41d39b0623372f8a6f6472b752db137c5ad' && !github.event.deleted
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: New isolated CVD parity only
+        working-directory: research/v8-cvd-evidence
+        run: |
+          set -euo pipefail
+          python3 extract_parity_rows.py evidence/CINOBOT_GATE_20261202_ETH_RAW_FINAL.zip > "$RUNNER_TEMP/cvd.tsv" 2> "$RUNNER_TEMP/multiplier"
+          MULT=$(cat "$RUNNER_TEMP/multiplier")
+          javac -d "$RUNNER_TEMP" CvdParity.java
+          java -cp "$RUNNER_TEMP" CvdParity "$RUNNER_TEMP/cvd.tsv" "$MULT" > "$RUNNER_TEMP/java.tsv"
+          node cvd_parity.cjs "$RUNNER_TEMP/cvd.tsv" "$MULT" > "$RUNNER_TEMP/js.tsv"
+          cmp "$RUNNER_TEMP/java.tsv" "$RUNNER_TEMP/js.tsv"
+          python3 verify_parity.py "$RUNNER_TEMP/java.tsv"
+          node verify_chart.cjs "$RUNNER_TEMP/java.tsv"
