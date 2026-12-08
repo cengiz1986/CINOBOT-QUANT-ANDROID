@@ -1,0 +1,1 @@
+Derived from CINOBOT_V8_CVD_GITHUB_KANIT.zip. Fixed ETH_USDT 2026-12-02 17:05–17:10 UTC. One public standard runner push; no artifact/cache, no Java/APK, no live system. Alternate market partition requests; preserve error response bodies; stop on 403/429/451. Review raw evidence before any certification.
