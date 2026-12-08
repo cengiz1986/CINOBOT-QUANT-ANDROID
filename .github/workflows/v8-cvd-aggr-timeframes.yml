@@ -7,7 +7,7 @@ permissions:
   contents: read
 jobs:
   chart:
-    if: github.repository == 'cengiz1986/CINOBOT-QUANT-ANDROID' && github.event.repository.private == false && github.event.before == '2cbf4d3007bdd551ebd4c2a5f4d14434ef8f8d06' && !github.event.deleted
+    if: github.repository == 'cengiz1986/CINOBOT-QUANT-ANDROID' && github.event.repository.private == false && github.event.before == '23c0383cc09cffef6c092de8f27aac609ca82145' && !github.event.deleted
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
