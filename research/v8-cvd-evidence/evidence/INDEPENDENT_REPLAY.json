@@ -1,0 +1,85 @@
+{
+  "archive_commit": "38a6a1a0de6e16cdb88bd1f5a6cdb9941b22b7aa",
+  "archive_sha256": "2ad9e107759675b161efb1e220e90f0b87b13db5911ec73a6186379cdf3542b3",
+  "zip_crc_entries": 39,
+  "actual_replay": {
+    "symbol": "ETH_USDT",
+    "start_utc": "2026-12-02T17:05:00.000Z",
+    "end_exclusive_utc": "2026-12-02T17:10:00.000Z",
+    "spot": {
+      "count": 283,
+      "raw_rows": 286,
+      "duplicates_removed": 0,
+      "quantity": "404.5997",
+      "buy_usdt": "272708.678409",
+      "sell_usdt": "402749.68511",
+      "cvd_usdt": "-130041.006701",
+      "minute_delta_usdt": [
+        "-3868.875993",
+        "47975.967501",
+        "-41695.459585",
+        "-83560.983827",
+        "-48891.654797"
+      ],
+      "sequence_continuous": true,
+      "candle_quote_match": true,
+      "candle_qty_match": true
+    },
+    "futures": {
+      "count": 5364,
+      "raw_rows": 13137,
+      "duplicates_removed": 7769,
+      "quantity": "838460.4",
+      "buy_usdt": "7296313.36066",
+      "sell_usdt": "6695104.13131",
+      "cvd_usdt": "601209.22935",
+      "minute_delta_usdt": [
+        "1318128.0321",
+        "-585090.83626",
+        "188984.55148",
+        "-633068.01467",
+        "312255.4967"
+      ],
+      "sequence_continuous": true,
+      "candle_quote_match": true,
+      "candle_qty_match": true
+    },
+    "metadata": {
+      "multiplier": "0.01",
+      "last_config_change_utc": "2026-09-01T03:40:58.000Z",
+      "as_of_inferred_from_last_change": true,
+      "independent_historical_snapshot": false,
+      "candle_corroborated": true
+    },
+    "status": "CANDLE_AND_METADATA_CORROBORATED_RESEARCH_ONLY",
+    "verified_full_cvd": false,
+    "live_eligible": false
+  },
+  "negative_tests": [
+    {
+      "name": "missing spot row",
+      "pass": true,
+      "reason": "quantity mismatch"
+    },
+    {
+      "name": "wrong multiplier",
+      "pass": true,
+      "reason": "quote volume mismatch"
+    },
+    {
+      "name": "future metadata",
+      "pass": true,
+      "reason": "metadata not applicable"
+    },
+    {
+      "name": "conflicting duplicate",
+      "pass": true,
+      "reason": "duplicate conflict"
+    }
+  ],
+  "limitations": [
+    "No independently dated contract metadata snapshot; do not enable live use.",
+    "Single ETH_USDT window only.",
+    "No new GitHub Actions or APK build."
+  ]
+}
