@@ -1,0 +1,20 @@
+{
+  "commit": "595b72774851e42e158e057ecfbab848b4ea7fd6",
+  "run_id": 48156113772,
+  "job_id": 147795796589,
+  "conclusion": "success",
+  "raw_archive_sha256": "2ad9e107759675b161efb1e220e90f0b87b13db5911ec73a6186379cdf3542b3",
+  "canonical_java_js_sha256": "cbdad867c297aaf5c29ac41d7e2abff5216903743cdcfd6ab380ea5481767fd0",
+  "log_evidence": [
+    "2026-12-08T20:38:49.2515244Z PARITY_PASS trade_rows=5647 minute_rows=10 summary_rows=2 sha256=cbdad867c297aaf5c29ac41d7e2abff5216903743cdcfd6ab380ea5481767fd0",
+    "2026-12-08T20:38:49.2962725Z GRAPH_PASS points=12 real_window=300 live_eligible=false"
+  ],
+  "live_eligible": false,
+  "graph_data_verified": true,
+  "browser_render_tested": false,
+  "limitations": [
+    "No exact as-of metadata snapshot",
+    "Only ETH_USDT 300-second archive",
+    "No Android build or production integration"
+  ]
+}
