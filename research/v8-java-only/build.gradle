@@ -1,0 +1,14 @@
+plugins { id 'com.android.library' version '8.7.3' apply false }
+// Guard the actual task graph, not merely the shell command.
+gradle.taskGraph.whenReady { graph ->
+    def requested = gradle.startParameter.taskNames
+    if (requested != [':app:compileDebugJavaWithJavac', ':app:auditResolvedCompileClasspath']) {
+        throw new GradleException('Only the explicit Java compile and read-only dependency audit are allowed')
+    }
+    graph.allTasks.each { t ->
+        if (t.name.toLowerCase(Locale.ROOT) ==~ /.*(assemble|package.*apk|bundle.*aar|bundle.*apk|dex|install|sign.*apk|publish|upload|deploy|release).*/) {
+            throw new GradleException('Forbidden task: ' + t.path)
+        }
+        println('TASK_GRAPH ' + t.path)
+    }
+}

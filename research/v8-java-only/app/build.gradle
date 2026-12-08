@@ -1,0 +1,28 @@
+plugins { id 'com.android.library' }
+android {
+    namespace 'cinobot.research'
+    compileSdk 35
+    buildToolsVersion '35.0.0'
+    defaultConfig { minSdk 24 }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+dependencies {
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+    implementation 'androidx.webkit:webkit:1.12.1'
+    implementation 'com.squareup.okio:okio-jvm:3.6.0'
+}
+tasks.register('auditResolvedCompileClasspath') {
+    mustRunAfter('compileDebugJavaWithJavac')
+    doLast {
+        def artifacts = configurations.debugCompileClasspath.resolvedConfiguration.resolvedArtifacts
+        if (artifacts.empty) throw new GradleException('Empty compile classpath')
+        artifacts.sort { it.moduleVersion.id.toString() + ':' + it.file.name }.each { a ->
+            def d = java.security.MessageDigest.getInstance('SHA-256')
+            a.file.withInputStream { s ->
+                byte[] buf = new byte[65536]; int n
+                while ((n = s.read(buf)) != -1) d.update(buf, 0, n)
+            }
+            println('DEPENDENCY_SHA256 ' + d.digest().encodeHex() + ' ' + a.moduleVersion.id + ' ' + a.file.name + ' ' + a.file.length())
+        }
+    }
+}

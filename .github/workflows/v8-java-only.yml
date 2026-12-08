@@ -1,0 +1,23 @@
+name: CINOBOT V8 isolated Java only (one push)
+on:
+  push:
+    branches:
+      - research/v8-java-only-20261208
+    paths:
+      - '.github/workflows/v8-java-only.yml'
+permissions:
+  contents: read
+jobs:
+  java-only:
+    if: github.repository == 'cengiz1986/CINOBOT-QUANT-ANDROID' && github.event.repository.private == false && github.event_name == 'push' && github.ref == 'refs/heads/research/v8-java-only-20261208' && github.event.before == 'b156655ec1477d3aa871fb16f66b6a9211eee7d9' && !github.event.deleted
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      PUBLIC_REPOSITORY_CONFIRMED: ${{ github.event.repository.private == false }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Java compile and dependency evidence only
+        working-directory: research/v8-java-only
+        run: bash run-java-only.sh
