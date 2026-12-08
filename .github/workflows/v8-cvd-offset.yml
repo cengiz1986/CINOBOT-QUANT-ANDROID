@@ -1,0 +1,24 @@
+name: CINOBOT V8 final bounded futures offset continuation (one push)
+on:
+  push:
+    branches:
+      - research/v8-cvd-evidence-20261208
+    paths:
+      - '.github/workflows/v8-cvd-offset.yml'
+permissions:
+  contents: read
+jobs:
+  futures-offset:
+    if: github.repository == 'cengiz1986/CINOBOT-QUANT-ANDROID' && github.event.repository.private == false && github.event_name == 'push' && github.ref == 'refs/heads/research/v8-cvd-evidence-20261208' && github.event.before == 'f57aa9ce8774ef36bf9f1178bac8f7e6f690f87a' && !github.event.deleted
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Continue remaining futures ranges with bounded offset
+        working-directory: research/v8-cvd-evidence
+        run: |
+          set -euo pipefail
+          python3 continue_offset.py "$RUNNER_TEMP/cvd-evidence.zip"
+          python3 emit_evidence.py "$RUNNER_TEMP/cvd-evidence.zip"
